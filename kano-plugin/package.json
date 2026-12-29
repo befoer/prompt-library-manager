@@ -1,0 +1,31 @@
+{
+  "name": "kano-plugin-prompt-library",
+  "version": "1.6.0",
+  "type": "module",
+  "description": "管理多级提示词目录、收藏和翻译，支持与 ComfyUI 双向传词。",
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "kano": {
+    "manifest": "plugin.json"
+  },
+  "keywords": [
+    "kano-plugin"
+  ],
+  "files": [
+    "plugin.json",
+    "dist",
+    "README.md"
+  ],
+  "author": "yakineko",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/befoer/prompt-library-manager.git",
+    "directory": "kano-plugin"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "npm run build"
+  }
+}
