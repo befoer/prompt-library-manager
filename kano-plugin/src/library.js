@@ -72,7 +72,14 @@ const LIBRARY_VIEW = `
 #library .libRow .libHint:hover{background:var(--hover);text-decoration:underline}
 .libHint .libText{display:inline}
 #library .libRow .tagPicker{background:var(--tint);font-size:12px;padding:2px 7px;margin-right:7px}
-#libList .libLeft:has(.tagPicker)>.libText{display:inline}
+#libList .libLeft>.libText{display:inline}
+#library .libRow .libQuickCopy{display:inline-grid;place-items:center;position:relative;vertical-align:middle;margin-left:4px;width:24px;height:24px;padding:0;border:0;background:transparent;color:var(--sub);border-radius:5px;cursor:pointer}
+#library .libRow .libQuickCopy:is(:hover,:focus-visible,.copied){color:var(--accent);background:var(--tint)}
+.libQuickCopy::before,.libQuickCopy::after{content:"";position:absolute;width:10px;height:11px;border:1.5px solid currentColor;border-radius:2px;box-sizing:border-box}
+.libQuickCopy::before{left:5px;top:4px;clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%)}
+.libQuickCopy::after{left:9px;top:8px}
+.libQuickCopy.copied::before{display:none}
+.libQuickCopy.copied::after{left:6px;top:7px;width:13px;height:7px;border-width:0 0 2px 2px;border-radius:0;transform:rotate(-45deg)}
 #libFields .tagChoices label{display:flex;align-items:center;gap:10px;padding:7px;margin:0;overflow-wrap:anywhere;color:var(--ink)}
 #library #libFields .tagChoices input{flex:none;width:16px;margin:0}
 #libFields .tagChoices label:hover{background:var(--tint)}
@@ -904,6 +911,18 @@ function mountLibrary({ui,on,$,close,showFind,showTranslate,showLibrary,desktop}
       const parts=partsOf(r)
       if(parts.length>1)left.append(button(parts.length+' 个标签',()=>pickTags(r,parts),'选择部分标签复制或收集','tagPicker'))
       left.append(r.text?marked(r.text):node('span','待补英文 · 双击填写','libFlag'))
+      if(r.text){
+        const label=parts.length>1?'复制整组原文':'复制原文'
+        let reset
+        const quick=button('',async()=>{
+          if(!await copy([r]))return
+          quick.classList.add('copied')
+          clearTimeout(reset)
+          reset=setTimeout(()=>quick.classList.remove('copied'),1200)
+        },label,'libQuickCopy')
+        quick.setAttribute('aria-label',label)
+        left.append(quick)
+      }
       if(!current()&&r.path)left.append(node('small',r.path))
       const zh=translationCell(r)
       if(box.classList.contains('zhFirst'))row.append(tick,zh,left)
@@ -970,6 +989,7 @@ function mountLibrary({ui,on,$,close,showFind,showTranslate,showLibrary,desktop}
       const copied=values.filter(r=>r.text)
       remember(copied)
       announce('已复制 '+copied.length+' 条'+(copied.length===values.length?'':'，已跳过待补英文的词条'))
+      return true
     }catch{dialog('复制词条',[['text','按 Ctrl+C 复制',text,'area']],null,'关闭');$('lib-text').select()}
   }
   function addBasket(values){
@@ -1659,7 +1679,4 @@ function mountLibrary({ui,on,$,close,showFind,showTranslate,showLibrary,desktop}
     }
   }
 }
-
-
-
 

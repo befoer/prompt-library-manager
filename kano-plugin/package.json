@@ -1,6 +1,6 @@
 {
   "name": "kano-plugin-prompt-library",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "type": "module",
   "description": "管理多级提示词目录、收藏和翻译，支持与 ComfyUI 双向传词。",
   "peerDependencies": {

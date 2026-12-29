@@ -3,7 +3,7 @@
 | 版本 | 使用方式 | 下载与说明 |
 | --- | --- | --- |
 | Windows 桌面版 | 解压后直接运行 | [下载安装包](https://github.com/befoer/prompt-library-manager/releases/tag/v1.0.0) · [快速开始](#快速开始) |
-| Kano 插件版 | 从 Kano 左侧打开词库，支持与 ComfyUI 节点双向传词 | [插件说明](./kano-plugin/) · [下载 TGZ](https://github.com/befoer/prompt-library-manager/releases/download/kano-v1.6.0/KanoWordLibrary-1.6.0.tgz) · [npm](https://www.npmjs.com/package/kano-plugin-prompt-library) |
+| Kano 插件版 | 从 Kano 左侧打开词库，支持与 ComfyUI 节点双向传词 | [插件说明](./kano-plugin/) · [下载 TGZ](https://github.com/befoer/prompt-library-manager/releases/download/kano-v1.6.1/KanoWordLibrary-1.6.1.tgz) · [npm](https://www.npmjs.com/package/kano-plugin-prompt-library) |
 
 ## 桌面版
 

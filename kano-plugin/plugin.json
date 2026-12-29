@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "prompt-library",
   "name": "词库管理器",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "用多级目录管理提示词，支持收藏、别名、备注、拖拽、与单个 ComfyUI 节点双向传词，并通过 Agent Bridge 注册词库工具。",
   "engines": {
     "kano": "^1.1.4",
