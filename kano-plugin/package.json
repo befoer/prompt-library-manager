@@ -1,8 +1,8 @@
 {
   "name": "kano-plugin-prompt-library",
-  "version": "1.6.1",
+  "version": "1.6.4",
   "type": "module",
-  "description": "管理多级提示词目录、收藏和翻译，支持与 ComfyUI 双向传词。",
+  "description": "词库管理器｜支持中英双语提示词管理、多级目录、快速复制、在线翻译、收藏与 ComfyUI 工作流双向联动。",
   "peerDependencies": {
     "vue": "^3.4.0"
   },
@@ -17,7 +17,7 @@
     "dist",
     "README.md"
   ],
-  "author": "yakineko",
+  "author": "烧猫定食",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",

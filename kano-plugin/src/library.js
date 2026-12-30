@@ -51,7 +51,7 @@ const LIBRARY_VIEW = `
 #library #libCommands button{padding:4px 8px}
 #libList,#libSide,#libFields,#libChips{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #libList{overflow-y:auto;flex:1;min-height:60px;outline:0}
-.libRow{display:grid;grid-template-columns:21px minmax(100px,1.35fr) minmax(84px,1fr) 28px 28px;align-items:center;padding:9px 14px;gap:9px;font-size:14px;line-height:1.55;border-bottom:1px solid var(--rim);cursor:pointer}
+.libRow{display:grid;grid-template-columns:21px minmax(100px,1.35fr) minmax(84px,1fr) 28px;align-items:center;padding:9px 14px;gap:9px;font-size:14px;line-height:1.55;border-bottom:1px solid var(--rim);cursor:pointer}
 #library .libRow button{padding:4px;color:var(--accent)}
 #library .libRow .libStar{color:#ebb04f;font-size:16px}
 #library .libRow input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
@@ -73,8 +73,13 @@ const LIBRARY_VIEW = `
 .libHint .libText{display:inline}
 #library .libRow .tagPicker{background:var(--tint);font-size:12px;padding:2px 7px;margin-right:7px}
 #libList .libLeft>.libText{display:inline}
-#library .libRow .libQuickCopy{display:inline-grid;place-items:center;position:relative;vertical-align:middle;margin-left:4px;width:24px;height:24px;padding:0;border:0;background:transparent;color:var(--sub);border-radius:5px;cursor:pointer}
-#library .libRow .libQuickCopy:is(:hover,:focus-visible,.copied){color:var(--accent);background:var(--tint)}
+.libQuickActions{display:inline-flex;vertical-align:middle;margin-left:3px;gap:2px}
+.libMini::before,.libMini::after{content:"";position:absolute;width:14px;height:2px;border-radius:1px;background:currentColor}
+.libMini::after{transform:rotate(90deg)}
+.libMini[aria-pressed=true]::after{display:none}
+#library .libRow .libQuickActions .libMini[aria-pressed=true]{color:var(--accent)}
+#library .libRow .libQuickActions button{display:inline-grid;place-items:center;position:relative;width:24px;height:24px;padding:0;border:0;background:transparent;color:var(--sub);border-radius:5px;cursor:pointer}
+#library .libRow .libQuickActions button:is(:hover,:focus-visible,.copied){color:var(--accent);background:var(--tint)}
 .libQuickCopy::before,.libQuickCopy::after{content:"";position:absolute;width:10px;height:11px;border:1.5px solid currentColor;border-radius:2px;box-sizing:border-box}
 .libQuickCopy::before{left:5px;top:4px;clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%)}
 .libQuickCopy::after{left:9px;top:8px}
@@ -103,8 +108,14 @@ const LIBRARY_VIEW = `
 #library #libPager select{min-height:38px;padding:6px 9px;color:var(--ink);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 @container(max-width:440px){#library #libPager button{min-width:0;padding-inline:7px}#libPager:not([hidden]){gap:4px}}
 #libActions{border-top:1px solid var(--line);padding-block:11px;gap:7px}
-#libBasket{border-top:1px solid var(--line);padding-block:6px}
-#libChips{display:flex;overflow:auto;gap:4px;padding-block:4px}
+#libBrowse{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto}
+#libBrowse>:not(#libList),#libBasket,#libActions{flex:none}
+#libBasket{border-top:1px solid var(--line);padding-block:6px;background:var(--bg);gap:8px}
+#libBasketCount{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+#libChips{display:flex;align-items:center;overflow:auto hidden;gap:4px;height:40px}
+#libChips:empty::before{content:"点击复制图标旁的 ＋ 或按 Shift+Enter 收集";font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#libBasketCopy:enabled{background:var(--tint);color:var(--accent)}
+@container(max-width:520px){#libBasket{gap:3px 6px}#libChips{flex-basis:calc(100% - 100px)}#libBasket button{padding-inline:6px}#libBasketEdit{margin-left:auto}}
 #libChips button{max-width:155px;flex:none;background:var(--tint);color:var(--accent)}
 #libBottom{padding:6px 14px 8px;min-height:33px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);gap:12px}
 #libStatus{color:var(--accent)}
@@ -138,6 +149,7 @@ const LIBRARY_VIEW = `
   <div id="libWork">
     <div id="libSide" aria-label="选择目录与词库"></div>
     <div id="libContent">
+      <div id="libBrowse">
       <div id="libQuery" class="row">
         <div class="libInput grow"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4 4"/></svg>
           <input id="libQ" type="search" class="grow" placeholder="搜索原文、中文、拼音或首字母" aria-label="搜索词库" autocomplete="off" spellcheck="false"><small id="libCount"></small>
@@ -160,7 +172,7 @@ const LIBRARY_VIEW = `
         <button data-mode="dup" title="同一词库中原文完全相同的所有行，包含首次出现">重复行<span></span></button>
         <span class="grow"></span><button id="libReview">核对译文建议</button>
       </div>
-      <div class="libRow libLabels"><input id="libAll" type="checkbox" aria-label="全选当前搜索结果"><span>原文</span><span>中文</span><small></small><small></small></div>
+      <div class="libRow libLabels"><input id="libAll" type="checkbox" aria-label="全选当前搜索结果"><span>原文</span><span>中文</span><small></small></div>
       <div id="libList" tabindex="0" role="listbox" aria-label="词库结果"></div>
       <div class="row" id="libPages"><button id="libChecked" hidden></button><span class="grow" id="libTarget"></span>
         <div id="libPager" hidden>
@@ -169,13 +181,14 @@ const LIBRARY_VIEW = `
           <button id="libNext" aria-label="下一页" title="下一页 · PageDown">下一页　›</button>
         </div>
       </div>
-      <div class="row" id="libBasket" hidden><small id="libBasketCount"></small><div class="grow" id="libChips"></div>
-        <button id="libBasketEdit">整理组合</button><button id="libBasketClear">清空</button><button id="libBasketCopy">全部复制</button><button id="libBasketInsert">全部插入</button>
+      </div>
+      <div class="row" id="libBasket" role="region" aria-label="收集篮"><small id="libBasketCount" aria-live="polite">收集篮 0</small><div class="grow" id="libChips"></div>
+        <button id="libBasketEdit">整理组合</button><button id="libBasketClear" disabled>清空</button><button id="libBasketCopy" disabled>全部复制</button><button id="libBasketInsert" disabled>全部插入</button>
       </div>
       <div class="row" id="libActions">
-        <button id="libFind">在节点中查找</button><button id="libTranslate" title="打开翻译面板，不自动联网">翻译</button><button id="libCollect">加入收集篮</button>
+        <button id="libFind">在节点中查找</button><button id="libTranslate" title="打开翻译面板，不自动联网">翻译</button>
         <span class="grow"></span><select id="libSeparator" aria-label="多条分隔符"><option value="comma">逗号分隔</option><option value="lines">换行分隔</option></select>
-        <button id="libCopy">复制</button><button id="libInsert" class="libPrimary">插入节点</button>
+        <button id="libCollect">加入收集篮</button><button id="libCopy">复制</button><button id="libInsert" class="libPrimary">插入节点</button>
       </div>
     </div>
   </div>
@@ -286,6 +299,7 @@ function mountLibrary({ui,on,$,close,showFind,showTranslate,showLibrary,desktop}
   let savedState,saveTimer,saveFailed=false,nextBookId=0
   let page=0, rows=[], filtered=[], cursor=0, field, target, submit, targetNode, lastFilter=''
   let history=[],future=[], basket=[], checked=new Set(), useMap={}, lastUse={}
+  let basketTexts=new Set()
   let mode='all',suggestions=new Map(),highlight=null,submitting=false
   let inline,dragRow,regexStop,regexHighlights,matchedRows=[]
   const hints=new Map()
@@ -921,7 +935,16 @@ function mountLibrary({ui,on,$,close,showFind,showTranslate,showLibrary,desktop}
           reset=setTimeout(()=>quick.classList.remove('copied'),1200)
         },label,'libQuickCopy')
         quick.setAttribute('aria-label',label)
-        left.append(quick)
+        const actions=node('span',null,'libQuickActions')
+        const collect=button('',()=>{
+          const index=basket.findIndex(item=>item.text===r.text)
+          if(index<0)return addBasket([r])
+          basket.splice(index,1)
+          addBasket([])
+        },'','libMini')
+        syncCollect(collect,basketTexts.has(r.text))
+        actions.append(quick,collect)
+        left.append(actions)
       }
       if(!current()&&r.path)left.append(node('small',r.path))
       const zh=translationCell(r)
@@ -934,7 +957,6 @@ function mountLibrary({ui,on,$,close,showFind,showTranslate,showLibrary,desktop}
       row.append(button(r.info.starred?'★':'☆',()=>{
         mutate(()=>{r.info.starred=!r.info.starred;r.book.changed=true},'收藏已更新')
       },r.info.starred?'取消收藏':'加入收藏','libStar'))
-      row.append(button('＋',()=>addBasket([r]),'加入收集篮','libMini'))
       row.addEventListener('click',e=>{if(!inline&&!e.target.closest('button,input,textarea')){select(i);list.focus({preventScroll:true})}})
       row.addEventListener('dblclick',e=>{if(!inline&&!e.target.closest('button,input,textarea'))edit(r,e.target.closest('.libZh')!==null)})
       list.append(row)
@@ -967,7 +989,7 @@ function mountLibrary({ui,on,$,close,showFind,showTranslate,showLibrary,desktop}
     $('libRandom').disabled=!filtered.length
     $('libInsert').textContent=field&&target.start!==target.end?'替换选区':'插入节点'
     $('libTarget').textContent=desktop?desktop.path:field?'目标  #'+targetNode.id:'先点击提示词框，再按 Alt+W 可插入'
-    $('libBasketInsert').disabled=!field
+    $('libBasketInsert').disabled=!field||!basket.length
   }
 
   function remember(values){
@@ -992,18 +1014,29 @@ function mountLibrary({ui,on,$,close,showFind,showTranslate,showLibrary,desktop}
       return true
     }catch{dialog('复制词条',[['text','按 Ctrl+C 复制',text,'area']],null,'关闭');$('lib-text').select()}
   }
+  function syncCollect(btn,inBasket){
+    btn.title=inBasket?'从收集篮移除':'加入收集篮'
+    btn.setAttribute('aria-label',btn.title)
+    btn.setAttribute('aria-pressed',String(inBasket))
+  }
   function addBasket(values){
     const exists=new Set(basket.map(x=>x.text))
     for(const r of values)if(r.text&&!exists.has(r.text)){
       basket.push({text:r.text,zh:r.zh||r.hint,info:r.info?{id:r.info.id}:null})
       exists.add(r.text)
     }
+    basketTexts=exists
+    for(const btn of list.querySelectorAll('.libMini')){
+      const item=filtered[Number(btn.closest('.libRow').dataset.index)]
+      syncCollect(btn,exists.has(item?.text))
+    }
     const chips=$('libChips')
     chips.replaceChildren()
     basket.forEach((r,i)=>chips.append(button((r.zh||r.text)+'  ×',()=>{
       basket.splice(i,1);addBasket([])
     },r.text+' · 点击移除')))
-    $('libBasket').hidden=!basket.length
+    $('libBasketCopy').disabled=$('libBasketClear').disabled=!basket.length
+    $('libBasketInsert').disabled=!field||!basket.length
     $('libBasketCount').textContent='收集篮 '+basket.length
     if(values.length){chips.scrollLeft=chips.scrollWidth;remember(values.filter(r=>r.text))}
     if(values.some(r=>!r.text))announce('已跳过待补英文的词条')
@@ -1332,7 +1365,7 @@ function mountLibrary({ui,on,$,close,showFind,showTranslate,showLibrary,desktop}
     src.setAttribute('aria-label','行内编辑原文')
     zh.setAttribute('aria-label','行内编辑中文')
     src.spellcheck=zh.spellcheck=false
-    const locked=[...$('libMain').children,...$('libWork').children,...$('libContent').children,...list.children]
+    const locked=[...$('libMain').children,...$('libWork').children,...$('libContent').children,...$('libBrowse').children,...list.children]
       .filter(el=>!el.contains(row))
     for(const el of locked)el.inert=true
     function finish(apply){

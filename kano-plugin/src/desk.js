@@ -280,7 +280,7 @@ const deskStyles=String.raw`#libCommands{row-gap:6px}
 #library.compact .libRow .libZh{border-left:1px solid var(--line);padding-left:9px;color:var(--sub);flex:1;min-width:0}
 #library.compact.zhFirst .libRow .libZh{border:0;padding:0;flex:0 1 auto;max-width:48%;color:var(--ink)}
 #library.compact.zhFirst .libRow .libLeft{border-left:1px solid var(--line);padding-left:9px;flex:1;max-width:none}
-#library.compact .libRow>.libMini,#library.compact .libRow>.libStar{padding:1px 6px;width:27px}
+#library.compact .libRow>.libStar{padding:1px 6px;width:27px}
 #library.compact .libLabels{display:flex;gap:10px;min-height:30px}
 #library.compact .libLabels span+span{border-left:1px solid var(--line);padding-left:10px}
 #library.compact .deskPath{max-width:16%;overflow:hidden;text-overflow:ellipsis;font-size:11px;color:var(--sub)}

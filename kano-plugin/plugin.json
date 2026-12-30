@@ -2,8 +2,8 @@
   "manifestVersion": 1,
   "id": "prompt-library",
   "name": "词库管理器",
-  "version": "1.6.1",
-  "description": "用多级目录管理提示词，支持收藏、别名、备注、拖拽、与单个 ComfyUI 节点双向传词，并通过 Agent Bridge 注册词库工具。",
+  "version": "1.6.4",
+  "description": "词库管理器｜支持中英双语提示词管理、多级目录、快速复制、在线翻译、收藏与 ComfyUI 工作流双向联动。",
   "engines": {
     "kano": "^1.1.4",
     "pluginSdk": "^1.4.0"
@@ -24,5 +24,6 @@
   },
   "keywords": [
     "kano-plugin"
-  ]
+  ],
+  "author": "烧猫定食"
 }

@@ -257,7 +257,7 @@ const workflowView='<div class="row"><b class="grow">工作流联动</b><button 
 
 const workflowCss=`
 #library:not(.compact) :is(.libLabels,#libList .libRow:not(.deskEditing)){
-  grid-template-columns:21px minmax(54px,var(--wordLeft)) minmax(54px,var(--wordRight)) 28px 28px}
+  grid-template-columns:21px minmax(54px,var(--wordLeft)) minmax(54px,var(--wordRight)) 28px}
 .libLabels>span:first-of-type{position:relative;overflow:visible}
 #wordDivider{position:absolute;top:-5px;bottom:-5px;right:-12px;width:15px;cursor:col-resize;touch-action:none;z-index:1}
 #wordDivider:after{content:"";position:absolute;top:10%;bottom:10%;left:6px;width:3px;background:var(--sub);border-radius:3px}
